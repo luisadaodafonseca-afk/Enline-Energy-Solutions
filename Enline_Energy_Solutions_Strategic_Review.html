@@ -1,1 +1,940 @@
-<html><body>placeholder</body></html>
+
+<!DOCTYPE html>
+<!-- saved from url=(0074)file:///Users/lacbaf/Downloads/Enline_Strategic_Review_Presentation_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enline Energy Solutions — Strategic Review</title>
+<link href="./Enline Energy Solutions — Strategic Review_files/css2" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0B1D3A;
+  --navy-mid: #132B50;
+  --navy-light: #1A3A6B;
+  --accent: #3B82F6;
+  --accent-light: #60A5FA;
+  --gold: #D4A843;
+  --gold-light: #E8C975;
+  --green: #10B981;
+  --green-bg: #ECFDF5;
+  --red: #EF4444;
+  --red-bg: #FEF2F2;
+  --orange: #F59E0B;
+  --orange-bg: #FFFBEB;
+  --text: #1E293B;
+  --text-mid: #475569;
+  --text-light: #94A3B8;
+  --bg: #FAFBFC;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  --slide-w: 1200px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- NAV ---- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(11,29,58,0.97);
+  backdrop-filter: blur(12px);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-logo { color: #fff; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+.nav-logo span { color: var(--gold); }
+.nav-controls { display: flex; gap: 8px; align-items: center; }
+.nav-btn {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  color: #fff; padding: 6px 16px; border-radius: 6px; cursor: pointer;
+  font-size: 13px; font-family: 'DM Sans', sans-serif; font-weight: 500;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.15); }
+.nav-btn.active { background: var(--accent); border-color: var(--accent); }
+.slide-counter { color: var(--text-light); font-size: 13px; font-family: 'JetBrains Mono', monospace; margin: 0 12px; }
+.progress-bar { position: absolute; bottom: 0; left: 0; height: 2px; background: var(--gold); transition: width 0.4s ease; }
+
+/* ---- SLIDES ---- */
+.slide-container { padding-top: 56px; }
+.slide {
+  min-height: 100vh; display: none; flex-direction: column; justify-content: center;
+  padding: 60px 80px;
+  animation: fadeSlideIn 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+.slide.active { display: flex; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- COVER SLIDE ---- */
+.slide-cover {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy-light) 100%);
+  color: #fff; justify-content: center; align-items: flex-start;
+  padding: 80px 120px;
+  position: relative;
+}
+.slide-cover::before {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 45%;
+  background: radial-gradient(ellipse at 80% 50%, rgba(59,130,246,0.12) 0%, transparent 70%);
+}
+.slide-cover::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--accent) 100%);
+}
+.cover-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; }
+.cover-title { font-family: 'Playfair Display', serif; font-size: 58px; font-weight: 700; line-height: 1.15; margin-bottom: 20px; max-width: 700px; }
+.cover-sub { font-size: 22px; font-weight: 300; color: rgba(255,255,255,0.7); margin-bottom: 48px; max-width: 600px; }
+.cover-meta { display: flex; gap: 40px; font-size: 14px; color: rgba(255,255,255,0.5); }
+.cover-meta strong { color: rgba(255,255,255,0.8); }
+.cover-grid {
+  position: absolute; top: 50%; right: 80px; transform: translateY(-50%);
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 320px;
+}
+.cover-stat {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 20px; text-align: center;
+  backdrop-filter: blur(8px);
+}
+.cover-stat .val { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--gold); }
+.cover-stat .lbl { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+/* ---- SECTION DIVIDER ---- */
+.slide-divider {
+  background: var(--navy);
+  color: #fff; justify-content: center; align-items: center; text-align: center;
+  position: relative;
+}
+.slide-divider::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(59,130,246,0.08) 0%, transparent 60%);
+}
+.divider-num { font-family: 'Playfair Display', serif; font-size: 120px; font-weight: 700; color: rgba(255,255,255,0.04); position: absolute; }
+.divider-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; position: relative; }
+.divider-title { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 600; position: relative; max-width: 600px; }
+
+/* ---- CONTENT SLIDES ---- */
+.slide-content { background: var(--bg); }
+.slide-header { margin-bottom: 40px; }
+.slide-header .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.slide-header h2 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 600; color: var(--navy); line-height: 1.2; }
+.slide-header .subtitle { font-size: 16px; color: var(--text-mid); margin-top: 8px; }
+
+/* ---- GRIDS ---- */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; }
+.grid-23 { display: grid; grid-template-columns: 2fr 3fr; gap: 28px; }
+.grid-32 { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
+
+/* ---- CARDS ---- */
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 28px; position: relative; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+.card-accent { border-top: 3px solid var(--accent); }
+.card-gold { border-top: 3px solid var(--gold); }
+.card-green { border-top: 3px solid var(--green); }
+.card-red { border-top: 3px solid var(--red); }
+.card-orange { border-top: 3px solid var(--orange); }
+.card .card-title { font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.card p, .card li { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
+.card ul { list-style: none; padding: 0; }
+.card li { padding: 4px 0 4px 16px; position: relative; }
+.card li::before { content: '\2022'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* ---- KPI ROW ---- */
+.kpi-row { display: flex; gap: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 28px; }
+.kpi-item {
+  flex: 1; padding: 24px; text-align: center; background: var(--card);
+  border-right: 1px solid var(--border);
+}
+.kpi-item:last-child { border-right: none; }
+.kpi-val { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--navy); }
+.kpi-lbl { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); margin-top: 4px; }
+
+/* ---- TABLES ---- */
+.tbl { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); font-size: 13.5px; }
+.tbl th {
+  background: var(--navy); color: #fff; padding: 12px 16px;
+  text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.tbl td { padding: 11px 16px; border-bottom: 1px solid var(--border); color: var(--text-mid); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:nth-child(even) td { background: #F8FAFC; }
+.tbl .em { font-weight: 600; color: var(--navy); }
+
+/* ---- CALLOUT ---- */
+.callout {
+  border-radius: 10px; padding: 24px 28px; margin: 20px 0;
+  border-left: 4px solid; position: relative;
+}
+.callout-blue { background: #EFF6FF; border-color: var(--accent); }
+.callout-green { background: var(--green-bg); border-color: var(--green); }
+.callout-red { background: var(--red-bg); border-color: var(--red); }
+.callout-gold { background: #FFFBEB; border-color: var(--gold); }
+.callout-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.callout-blue .callout-title { color: var(--accent); }
+.callout-green .callout-title { color: var(--green); }
+.callout-red .callout-title { color: var(--red); }
+.callout-gold .callout-title { color: var(--gold); }
+.callout p { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
+
+/* ---- PROS/CONS ---- */
+.pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pc-box { border-radius: 10px; padding: 24px; }
+.pc-pro { background: var(--green-bg); border: 1px solid #D1FAE5; }
+.pc-con { background: var(--red-bg); border: 1px solid #FECACA; }
+.pc-box h4 { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.pc-pro h4 { color: var(--green); }
+.pc-con h4 { color: var(--red); }
+.pc-box li { font-size: 13.5px; color: var(--text); padding: 3px 0 3px 14px; }
+.pc-pro li::before { color: var(--green); }
+.pc-con li::before { color: var(--red); }
+
+/* ---- FLOW DIAGRAM ---- */
+.flow { display: flex; align-items: center; gap: 0; justify-content: center; margin: 20px 0; flex-wrap: wrap; }
+.flow-item {
+  background: var(--card); border: 2px solid var(--border); border-radius: 12px;
+  padding: 18px 24px; text-align: center; min-width: 160px; position: relative;
+}
+.flow-item.highlight { border-color: var(--accent); background: #EFF6FF; }
+.flow-item.gold { border-color: var(--gold); background: #FFFBEB; }
+.flow-item .fi-title { font-weight: 700; font-size: 13px; color: var(--navy); margin-bottom: 4px; }
+.flow-item .fi-sub { font-size: 12px; color: var(--text-mid); }
+.flow-arrow { font-size: 24px; color: var(--text-light); margin: 0 8px; }
+
+/* ---- BAR CHART ---- */
+.bar-chart { display: flex; flex-direction: column; gap: 12px; }
+.bar-row { display: flex; align-items: center; gap: 12px; }
+.bar-label { width: 120px; font-size: 13px; font-weight: 600; color: var(--navy); text-align: right; }
+.bar-track { flex: 1; height: 28px; background: #F1F5F9; border-radius: 6px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; font-size: 12px; font-weight: 600; color: #fff; transition: width 1.5s ease; }
+.bar-fill.navy { background: var(--navy); }
+.bar-fill.accent { background: var(--accent); }
+.bar-fill.gold { background: var(--gold); }
+.bar-fill.green { background: var(--green); }
+
+/* ---- TIMELINE ---- */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 20px; }
+.tl-item::before {
+  content: ''; position: absolute; left: -32px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); border: 3px solid var(--bg);
+}
+.tl-item .tl-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); font-weight: 500; }
+.tl-item .tl-text { font-size: 14px; color: var(--text-mid); margin-top: 2px; }
+.tl-item .tl-text strong { color: var(--navy); }
+
+/* ---- FOOTER ---- */
+.slide-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 12px 80px; display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--text-light);
+  border-top: 1px solid var(--border);
+}
+.slide-footer.dark { border-color: rgba(255,255,255,0.08); color: rgba(255,255,255,0.3); }
+
+/* ---- VERSUS ---- */
+.vs-container { display: flex; align-items: stretch; gap: 0; }
+.vs-side { flex: 1; padding: 24px; }
+.vs-left { background: #EFF6FF; border-radius: 12px 0 0 12px; border: 1px solid #BFDBFE; }
+.vs-right { background: #ECFDF5; border-radius: 0 12px 12px 0; border: 1px solid #A7F3D0; }
+.vs-center { display: flex; align-items: center; justify-content: center; padding: 0 16px; font-size: 24px; font-weight: 700; color: var(--text-light); }
+.vs-side h4 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.vs-left h4 { color: var(--accent); }
+.vs-right h4 { color: var(--green); }
+.vs-side li { font-size: 13px; color: var(--text-mid); padding: 3px 0; }
+
+/* ---- ANIMATED COUNTERS ---- */
+.counter { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; color: var(--navy); }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .slide { padding: 40px; }
+  .slide-cover { padding: 60px; }
+  .cover-grid { display: none; }
+  .grid-2, .grid-3, .grid-4, .pc-grid { grid-template-columns: 1fr; }
+}
+
+/* PRINT */
+@media print {
+  .nav { display: none; }
+  .slide { display: flex !important; page-break-after: always; min-height: auto; padding: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">ENLINE<span>.</span> Strategic Review</div>
+  <div class="nav-controls">
+    <button class="nav-btn" onclick="prevSlide()">← Prev</button>
+    <span class="slide-counter" id="slideCounter">20 / 20</span>
+    <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    <button class="nav-btn" id="tocBtn" onclick="goSlide(1)">Contents</button>
+  </div>
+  <div class="progress-bar" id="progressBar" style="width: 100%;"></div>
+</nav>
+
+<div class="slide-container">
+
+<!-- ==================== SLIDE 1: COVER ==================== -->
+<div class="slide slide-cover" id="s1">
+  <div class="cover-tag">Strictly Confidential — Investment Committee</div>
+  <h1 class="cover-title">Enline Energy Solutions</h1>
+  <p class="cover-sub">Strategic Alternatives Review &amp; Transaction Structure Analysis</p>
+  <div class="cover-meta">
+    <span><strong>Date:</strong> 28 March 2026</span>
+    <span><strong>Prepared for:</strong> Founders &amp; IC</span>
+    <span><strong>Status:</strong> Discussion Draft</span>
+  </div>
+  <div class="cover-grid">
+    <div class="cover-stat"><div class="val">€50–60M</div><div class="lbl">ABB Indicative</div></div>
+    <div class="cover-stat"><div class="val">3</div><div class="lbl">Strategic Paths</div></div>
+    <div class="cover-stat"><div class="val">5</div><div class="lbl">Continents</div></div>
+    <div class="cover-stat"><div class="val">ABB</div><div class="lbl">Strategic Partner</div></div>
+  </div>
+  <div class="slide-footer dark">Strictly Confidential — Do Not Distribute<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 2: TABLE OF CONTENTS ==================== -->
+<div class="slide slide-content" id="s2">
+  <div class="slide-header">
+    <div class="tag">Navigation</div>
+    <h2>Agenda</h2>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card card-accent" style="margin-bottom:16px; cursor:pointer" onclick="goSlide(3)">
+        <div class="card-title">01 — Company Snapshot</div>
+        <p>Who Enline is, what it does, and why it matters</p>
+      </div>
+      <div class="card card-accent" style="margin-bottom:16px; cursor:pointer" onclick="goSlide(5)">
+        <div class="card-title">02 — Technology &amp; Products</div>
+        <p>Platform architecture and product portfolio</p>
+      </div>
+      <div class="card card-accent" style="margin-bottom:16px; cursor:pointer" onclick="goSlide(7)">
+        <div class="card-title">03 — Competitive Landscape</div>
+        <p>Peer comparison and market positioning</p>
+      </div>
+      <div class="card card-accent" style="margin-bottom:16px; cursor:pointer" onclick="goSlide(9)">
+        <div class="card-title">04 — Datacenter Opportunity</div>
+        <p>Emerald AI, market sizing, and entry vectors</p>
+      </div>
+      <div class="card card-accent" style="cursor:pointer" onclick="goSlide(11)">
+        <div class="card-title">05 — SWOT Analysis</div>
+        <p>Strengths, weaknesses, opportunities, threats</p>
+      </div>
+    </div>
+    <div>
+      <div class="card card-gold" style="margin-bottom:16px; cursor:pointer" onclick="goSlide(12)">
+        <div class="card-title">06 — Strategic Alternatives Overview</div>
+        <p>Plan A, Plan B, and OptiMax disposition</p>
+      </div>
+      <div class="card card-gold" style="margin-bottom:16px; cursor:pointer" onclick="goSlide(14)">
+        <div class="card-title">07 — Plan A: ABB Acquisition</div>
+        <p>Structure, pricing, IP, and personnel</p>
+      </div>
+      <div class="card card-gold" style="margin-bottom:16px; cursor:pointer" onclick="goSlide(17)">
+        <div class="card-title">08 — Plan B: Alternative Acquirers</div>
+        <p>Emerald AI, Neara, Siemens, and others</p>
+      </div>
+      <div class="card card-gold" style="margin-bottom:16px; cursor:pointer" onclick="goSlide(19)">
+        <div class="card-title">09 — Decision Framework</div>
+        <p>Comparative analysis and recommendation</p>
+      </div>
+      <div class="card card-gold" style="cursor:pointer" onclick="goSlide(20)">
+        <div class="card-title">10 — Immediate Next Steps</div>
+        <p>What happens now — 6 actions from today</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 3: COMPANY SNAPSHOT ==================== -->
+<div class="slide slide-divider" id="s3">
+  <div class="divider-num">01</div>
+  <div class="divider-tag">Section One</div>
+  <div class="divider-title">Company Snapshot</div>
+</div>
+
+<!-- ==================== SLIDE 4: COMPANY PROFILE ==================== -->
+<div class="slide slide-content" id="s4">
+  <div class="slide-header">
+    <div class="tag">Company Profile</div>
+    <h2>Enline at a Glance</h2>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi-item"><div class="kpi-val">2018</div><div class="kpi-lbl">Founded</div></div>
+    <div class="kpi-item"><div class="kpi-val">~$5.2M+</div><div class="kpi-lbl">Funding Raised</div></div>
+    <div class="kpi-item"><div class="kpi-val">5</div><div class="kpi-lbl">Continents</div></div>
+    <div class="kpi-item"><div class="kpi-val">25+</div><div class="kpi-lbl">Countries</div></div>
+    <div class="kpi-item"><div class="kpi-val">~32</div><div class="kpi-lbl">Employees</div></div>
+  </div>
+  <div class="grid-32">
+    <div>
+      <table class="tbl">
+        <tbody><tr><td class="em">Legal Entity</td><td>GML Transmission Line Solutions S.A.</td></tr>
+        <tr><td class="em">HQ</td><td>Mirandela, Bragança, Portugal</td></tr>
+        <tr><td class="em">Offices</td><td>Portugal, Germany, Brazil, Peru</td></tr>
+        <tr><td class="em">Co-Founders</td><td>Manuel Lemos &amp; Gabriel Pino</td></tr>
+        <tr><td class="em">CEO</td><td>Werner Lacher</td></tr>
+        <tr><td class="em">Ownership</td><td>Privately Held, VC-Backed</td></tr>
+        <tr><td class="em">Verticals</td><td>CleanTech, AI/ML, IoT, Climate Tech</td></tr>
+      </tbody></table>
+      <div class="callout callout-gold" style="margin-top:20px">
+        <div class="callout-title">Mission</div>
+        <p>"We make energy assets smarter and more efficient."</p>
+      </div>
+    </div>
+    <div>
+      <div class="card card-accent" style="margin-bottom:16px">
+        <div class="card-title">Key Investors</div>
+        <ul>
+          <li><strong>ABB Electrification Ventures</strong> — Strategic (Mar 2026)</li>
+          <li><strong>Criteria Venture Tech</strong> — Series A Lead (Jan 2024)</li>
+          <li><strong>EIT InnoEnergy</strong> — Seed Lead (Dec 2020)</li>
+          <li><strong>Santander Asset Management</strong> — Series A</li>
+        </ul>
+      </div>
+      <div class="card card-gold">
+        <div class="card-title">Recognition</div>
+        <ul>
+          <li>EIT Venture Awards 2024 Winner</li>
+          <li>TOP 5 Digital Twin Startups (Global)</li>
+          <li>KPMG Global Tech Innovator Finalist</li>
+          <li>Google for Startups Accelerator</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 5: TECH DIVIDER ==================== -->
+<div class="slide slide-divider" id="s5">
+  <div class="divider-num">02</div>
+  <div class="divider-tag">Section Two</div>
+  <div class="divider-title">Technology &amp; Products</div>
+</div>
+
+<!-- ==================== SLIDE 6: PRODUCT PORTFOLIO ==================== -->
+<div class="slide slide-content" id="s6">
+  <div class="slide-header">
+    <div class="tag">Product Suite</div>
+    <h2>Sensorless Digital Twin Platform</h2>
+    <div class="subtitle">100% software-based, remotely deployed in days — no sensors, no hardware, no outages</div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi-item"><div class="kpi-val">95%+</div><div class="kpi-lbl">DLR Accuracy</div></div>
+    <div class="kpi-item"><div class="kpi-val">80%</div><div class="kpi-lbl">Cost vs Sensors</div></div>
+    <div class="kpi-item"><div class="kpi-val">35%</div><div class="kpi-lbl">OPEX Reduction</div></div>
+    <div class="kpi-item"><div class="kpi-val">60%</div><div class="kpi-lbl">Congestion Decrease</div></div>
+  </div>
+  <div class="grid-3">
+    <div class="card card-accent">
+      <div class="card-title">E-DLR</div>
+      <p>Dynamic Line Rating. Real-time &amp; 7-day forecast of true transmission capacity. Validated with REE (Spain) at 98% accuracy vs. physical sensors.</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">LiveView</div>
+      <p>Real-time 360° grid monitoring with detailed 3D models for interactive visualization, analysis, and maintenance planning.</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">PredictPro</div>
+      <p>AI/ML predictive analytics for demand forecasting, fault location, and anomaly detection. Single-span precision (ISA REP, Peru).</p>
+    </div>
+    <div class="card card-gold">
+      <div class="card-title">OptiMax ★</div>
+      <p>Power optimization for renewables. 40% reduction in internal losses. Saved $200K on FINERGE 252MW wind farm. <em>ABB not interested — standalone sale candidate.</em></p>
+    </div>
+    <div class="card card-gold">
+      <div class="card-title">SmartDesign ★</div>
+      <p>Engineering simulation for new infrastructure planning and network topology optimization. <em>Spin-off candidate for NewCo.</em></p>
+    </div>
+    <div class="card card-gold">
+      <div class="card-title">SafeGuard</div>
+      <p>Vegetation management and risk monitoring. Wildfire risk mitigation with up to 1-year forecasting capability.</p>
+    </div>
+  </div>
+  <div class="callout callout-blue" style="margin-top:20px">
+    <div class="callout-title">Core Differentiator</div>
+    <p>All products share the same proprietary multi-physics algorithm base. The algorithm is <strong>repackaged</strong> for different use cases. This creates the IP separation challenge central to Plan A.</p>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 7: COMPETITIVE DIVIDER ==================== -->
+<div class="slide slide-divider" id="s7">
+  <div class="divider-num">03</div>
+  <div class="divider-tag">Section Three</div>
+  <div class="divider-title">Competitive Landscape</div>
+</div>
+
+<!-- ==================== SLIDE 8: PEER COMPARISON ==================== -->
+<div class="slide slide-content" id="s8">
+  <div class="slide-header">
+    <div class="tag">Market Positioning</div>
+    <h2>Competitive Benchmarking</h2>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Company</th><th>Founded</th><th>HQ</th><th>Funding</th><th>Employees</th><th>Approach</th><th>Key Differentiator</th></tr></thead>
+    <tbody>
+      <tr><td class="em">Enline</td><td>2018</td><td>Portugal</td><td>~$5.2M+</td><td>~32</td><td>Sensorless DT + AI</td><td>100% software, remote deploy in days</td></tr>
+      <tr><td class="em">Neara</td><td>2016</td><td>Australia</td><td>$180M</td><td>~150</td><td>Physics-based 3D DT</td><td>Unicorn ($1.1B). Drone/lidar data input</td></tr>
+      <tr><td class="em">Heimdall Power</td><td>2016</td><td>Norway</td><td>$53.7M</td><td>~65</td><td>Sensor (Neuron) + SW</td><td>TIME Best Invention 2025. Hardware-based</td></tr>
+      <tr><td class="em">Ampacimon</td><td>2010</td><td>Belgium</td><td>Undisclosed</td><td>~50</td><td>Sensor + Sensorless DLR</td><td>765kV certification. 5 patents</td></tr>
+      <tr><td class="em">LineVision</td><td>2018</td><td>USA</td><td>$14.5M+</td><td>~30</td><td>LiDAR/EM sensors</td><td>National Grid Partners backed</td></tr>
+      <tr><td class="em">Emerald AI</td><td>2024</td><td>USA</td><td>~$42.5M</td><td>N/A</td><td>Datacenter demand flex</td><td>NVIDIA-backed. Nature Energy published</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:28px">
+    <div class="bar-chart">
+      <div class="bar-row"><div class="bar-label">Neara</div><div class="bar-track"><div class="bar-fill navy" style="width:90%">$180M</div></div></div>
+      <div class="bar-row"><div class="bar-label">Heimdall</div><div class="bar-track"><div class="bar-fill accent" style="width:27%">$53.7M</div></div></div>
+      <div class="bar-row"><div class="bar-label">Emerald AI</div><div class="bar-track"><div class="bar-fill gold" style="width:21%">$42.5M</div></div></div>
+      <div class="bar-row"><div class="bar-label">LineVision</div><div class="bar-track"><div class="bar-fill green" style="width:7%">$14.5M</div></div></div>
+      <div class="bar-row"><div class="bar-label">Enline</div><div class="bar-track"><div class="bar-fill accent" style="width:3%">$5.2M</div></div></div>
+    </div>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 9: DATACENTER DIVIDER ==================== -->
+<div class="slide slide-divider" id="s9">
+  <div class="divider-num">04</div>
+  <div class="divider-tag">Section Four</div>
+  <div class="divider-title">The Datacenter Opportunity</div>
+</div>
+
+<!-- ==================== SLIDE 10: EMERALD AI VS ENLINE ==================== -->
+<div class="slide slide-content" id="s10">
+  <div class="slide-header">
+    <div class="tag">Datacenter Market</div>
+    <h2>Supply-Side vs. Demand-Side: Enline &amp; Emerald AI</h2>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi-item"><div class="kpi-val">$35.1B</div><div class="kpi-lbl">DC Power Market 2025</div></div>
+    <div class="kpi-item"><div class="kpi-val">134 GW</div><div class="kpi-lbl">US DC Demand 2030</div></div>
+    <div class="kpi-item"><div class="kpi-val">3x</div><div class="kpi-lbl">Growth by 2030</div></div>
+    <div class="kpi-item"><div class="kpi-val">$250M</div><div class="kpi-lbl">Emerald Valuation</div></div>
+  </div>
+  <div class="vs-container">
+    <div class="vs-side vs-left">
+      <h4>Emerald AI — Demand Side</h4>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:4px 0">● Orchestrates datacenter workloads to flex power</li>
+        <li style="padding:4px 0">● 25–40% power reduction demonstrated</li>
+        <li style="padding:4px 0">● Backed by NVIDIA, Siemens, Salesforce</li>
+        <li style="padding:4px 0">● $42.5M raised, $250M valuation</li>
+        <li style="padding:4px 0">● Peer-reviewed in Nature Energy</li>
+        <li style="padding:4px 0">● Customers: Oracle, Nebius/NVIDIA</li>
+      </ul>
+    </div>
+    <div class="vs-center">VS</div>
+    <div class="vs-side vs-right">
+      <h4>Enline — Supply Side</h4>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:4px 0">● Unlocks 30–50% more transmission capacity</li>
+        <li style="padding:4px 0">● Sensorless DLR, deployed in days</li>
+        <li style="padding:4px 0">● 80% cost advantage vs. sensor solutions</li>
+        <li style="padding:4px 0">● ABB strategic partnership</li>
+        <li style="padding:4px 0">● Grid intelligence data Emerald needs</li>
+        <li style="padding:4px 0">● FERC 881 regulatory tailwind</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout callout-gold" style="margin-top:20px">
+    <div class="callout-title">Convergence Point</div>
+    <p>Both companies attack the datacenter power bottleneck from opposite sides of the meter. The company that controls <strong>both grid visibility data and datacenter workload orchestration</strong> holds the strongest position. This makes Enline either a strategic partner or competitor to Emerald AI.</p>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 11: SWOT ==================== -->
+<div class="slide slide-content" id="s11">
+  <div class="slide-header">
+    <div class="tag">Strategic Assessment</div>
+    <h2>SWOT Analysis</h2>
+  </div>
+  <div class="grid-2" style="gap:16px">
+    <div class="card" style="background:var(--green-bg);border:1px solid #A7F3D0">
+      <div class="card-title" style="color:var(--green)">Strengths</div>
+      <ul><li>Sensorless, software-only deployment model</li><li>ABB strategic partnership &amp; validation</li><li>95%+ accuracy validated by Tier-1 TSOs</li><li>Multi-physics digital twin depth</li><li>5-continent customer presence</li><li>80% cost advantage vs. sensor solutions</li></ul>
+    </div>
+    <div class="card" style="background:var(--red-bg);border:1px solid #FECACA">
+      <div class="card-title" style="color:var(--red)">Weaknesses</div>
+      <ul><li>Small team (~32 employees)</li><li>Limited funding vs. Neara ($180M), Heimdall ($54M)</li><li>Revenue scale still early-stage</li><li>Limited US market presence</li><li>Brand awareness below larger competitors</li></ul>
+    </div>
+    <div class="card" style="background:#EFF6FF;border:1px solid #BFDBFE">
+      <div class="card-title" style="color:var(--accent)">Opportunities</div>
+      <ul><li>FERC 881 &amp; DOE SPARK ($1.9B) US expansion</li><li>ABB channel as global distribution lever</li><li>AI datacenter electricity demand surge</li><li>Insurance/banking vertical expansion</li><li>Renewable energy integration growth</li></ul>
+    </div>
+    <div class="card" style="background:var(--orange-bg);border:1px solid #FCD34D">
+      <div class="card-title" style="color:var(--orange)">Threats</div>
+      <ul><li>Neara’s unicorn status &amp; aggressive scaling</li><li>Siemens/Schneider entering digital twin space</li><li>Utility procurement conservativism</li><li>Regulatory uncertainty beyond FERC 881</li><li>IP risk — limited patent portfolio</li></ul>
+    </div>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 12: STRATEGIC ALTERNATIVES DIVIDER ==================== -->
+<div class="slide slide-divider" id="s12">
+  <div class="divider-num">06</div>
+  <div class="divider-tag">Section Six</div>
+  <div class="divider-title">Strategic Alternatives<br>Overview</div>
+</div>
+
+<!-- ==================== SLIDE 13: THREE PATHS ==================== -->
+<div class="slide slide-content" id="s13">
+  <div class="slide-header">
+    <div class="tag">Transaction Structure</div>
+    <h2>Three Strategic Pathways</h2>
+  </div>
+  <div class="grid-3">
+    <div class="card card-green" style="min-height:320px">
+      <div class="card-title" style="color:var(--green);font-size:18px">Plan A</div>
+      <p style="font-weight:600;color:var(--navy);margin-bottom:10px">ABB Acquisition + NewCo Spin-Off</p>
+      <ul>
+        <li>ABB acquires core TSO/DSO products at €50–60M</li>
+        <li>Founders spin off OptiMax, SmartDesign, datacenter products into NewCo</li>
+        <li>NewCo owned by Manuel &amp; Gabriel</li>
+        <li>ABB proposed 2-step structure</li>
+      </ul>
+      <div style="margin-top:14px;padding:10px;background:rgba(16,185,129,0.08);border-radius:6px;font-size:12px;color:var(--green);font-weight:600">Estimated Total: €55–75M (ABB + NewCo value)</div>
+    </div>
+    <div class="card card-accent" style="min-height:320px">
+      <div class="card-title" style="color:var(--accent);font-size:18px">Plan B</div>
+      <p style="font-weight:600;color:var(--navy);margin-bottom:10px">Unified Sale to Alternative Acquirer</p>
+      <ul>
+        <li>Keep all products in one company</li>
+        <li>Approach Emerald AI, Neara, Siemens, LineVision</li>
+        <li>Target: &gt;€75M (must exceed Plan A sum-of-parts)</li>
+        <li>No IP separation needed</li>
+      </ul>
+      <div style="margin-top:14px;padding:10px;background:rgba(59,130,246,0.08);border-radius:6px;font-size:12px;color:var(--accent);font-weight:600">Target: &gt;€75M unified valuation</div>
+    </div>
+    <div class="card card-orange" style="min-height:320px">
+      <div class="card-title" style="color:var(--orange);font-size:18px">OptiMax Sale</div>
+      <p style="font-weight:600;color:var(--navy);margin-bottom:10px">Standalone Asset Disposition</p>
+      <ul>
+        <li>Independent of Plan A or Plan B</li>
+        <li>Self-contained “black box” product</li>
+        <li>Potential buyers: Vestas, Envision</li>
+        <li>Additive value to either path</li>
+      </ul>
+      <div style="margin-top:14px;padding:10px;background:rgba(245,158,11,0.08);border-radius:6px;font-size:12px;color:var(--orange);font-weight:600">Estimated: €3–8M standalone</div>
+    </div>
+  </div>
+  <div class="callout callout-blue" style="margin-top:24px">
+    <div class="callout-title">Strategic Logic</div>
+    <p>Running Plans A and B in parallel creates maximum negotiating leverage. Plan B establishes a credible BATNA that strengthens Plan A negotiations with ABB. Regardless of chosen path, <strong>NewCo should be incorporated immediately</strong> — ABB will not value non-core products.</p>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 14: PLAN A DIVIDER ==================== -->
+<div class="slide slide-divider" id="s14">
+  <div class="divider-num">07</div>
+  <div class="divider-tag">Section Seven</div>
+  <div class="divider-title">Plan A Deep-Dive<br><span style="font-size:24px;font-weight:400;opacity:0.7">ABB Acquisition &amp; Product Separation</span></div>
+</div>
+
+<!-- ==================== SLIDE 15: PLAN A STRUCTURE ==================== -->
+<div class="slide slide-content" id="s15">
+  <div class="slide-header">
+    <div class="tag">Plan A</div>
+    <h2>1-Step vs. 2-Step: Structure &amp; Risk</h2>
+  </div>
+  <div class="pc-grid">
+    <div>
+      <h3 style="font-size:18px;color:var(--navy);margin-bottom:16px;font-family:&#39;Playfair Display&#39;,serif">Option 1: Single-Step Full Sale</h3>
+      <div class="pc-box pc-pro">
+        <h4>Pros</h4>
+        <ul style="list-style:none;padding:0"><li>Full liquidity event immediately</li><li>No residual minority position risk</li><li>Clean separation — founders free for NewCo</li><li>No second-step pricing uncertainty</li></ul>
+      </div>
+      <div class="pc-box pc-con" style="margin-top:12px">
+        <h4>Cons</h4>
+        <ul style="list-style:none;padding:0"><li>ABB may resist full upfront payment</li><li>Higher transaction uncertainty for ABB</li><li>No upside if ABB grows products</li><li>Faster engineering team transition needed</li></ul>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:18px;color:var(--navy);margin-bottom:16px;font-family:&#39;Playfair Display&#39;,serif">Option 2: Two-Step (ABB Preferred)</h3>
+      <div class="pc-box pc-pro">
+        <h4>Pros</h4>
+        <ul style="list-style:none;padding:0"><li>Easier for ABB internal approval</li><li>Partial liquidity in Step 1</li><li>Potential higher Step 2 valuation</li><li>More time for engineering transition</li></ul>
+      </div>
+      <div class="pc-box pc-con" style="margin-top:12px">
+        <h4>Critical Risks</h4>
+        <ul style="list-style:none;padding:0"><li>Minority squeeze-out risk at Step 2</li><li>Loss of control between steps</li><li>Variable pricing on ABB-controlled metrics</li><li>Deferred payment counterparty risk</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout callout-red" style="margin-top:20px">
+    <div class="callout-title">⚠ Critical Structuring Issue: Step 2 Pricing</div>
+    <p>If 2-step is pursued, founders must insist on either: <strong>(a)</strong> Fixed price for Step 2, or <strong>(b)</strong> Put option at a floor price with upside participation, using independently verifiable metrics. Variable pricing on metrics controlled by ABB post-integration creates structural value erosion risk.</p>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 16: IP & PERSONNEL ==================== -->
+<div class="slide slide-content" id="s16">
+  <div class="slide-header">
+    <div class="tag">Plan A</div>
+    <h2>IP Separation &amp; Personnel Transition</h2>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="callout callout-gold">
+        <div class="callout-title">Algorithm Architecture</div>
+        <p>All Enline products share the <strong>same proprietary multi-physics algorithm</strong>. The transaction requires this algorithm to be “forked” — one version to ABB, another to NewCo. This is legally fragile and the single highest-risk element of the transaction.</p>
+      </div>
+      <div style="margin-top:16px">
+        <h3 style="font-size:15px;color:var(--navy);margin-bottom:12px;font-weight:700">IP WORKING ASSUMPTIONS</h3>
+        <ul style="list-style:none;padding:0;font-size:14px;color:var(--text-mid)">
+          <li style="padding:5px 0;border-bottom:1px solid var(--border)">✓ ABB gets <strong>exclusive</strong> algorithm rights for DLR &amp; TSO/DSO</li>
+          <li style="padding:5px 0;border-bottom:1px solid var(--border)">✓ ABB will <strong>restrict</strong> competitive use against its TSO/DSO business</li>
+          <li style="padding:5px 0;border-bottom:1px solid var(--border)">✓ ABB will <strong>not restrict</strong> use for non-TSO/DSO applications</li>
+          <li style="padding:5px 0;border-bottom:1px solid var(--border)">✓ Repackaged algorithms have “different lives” and evolve independently</li>
+          <li style="padding:5px 0">⚠ IP boundaries must be documented with surgical precision</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <table class="tbl">
+        <thead><tr><th>Person</th><th>ABB Role</th><th>NewCo Role</th></tr></thead>
+        <tbody>
+          <tr><td class="em">Gabriel<br><span style="font-size:11px;color:var(--text-light)">CTO</span></td><td>Full-time ABB, 12–18 months. Develop DLR products.</td><td>Transition after lock-up. Part-time shareholder from Day 1. Needs co-engineering lead.</td></tr>
+          <tr><td class="em">Manuel<br><span style="font-size:11px;color:var(--text-light)">Co-Founder</span></td><td>Not restricted from Day 1. No ABB employment.</td><td>Leads NewCo full-time from Day 1. Commercial &amp; strategic direction.</td></tr>
+          <tr><td class="em">Maxwell<br><span style="font-size:11px;color:var(--text-light)">Deputy CTO</span></td><td>Likely absorbed by ABB with core team.</td><td>ABB will insist Maxwell stays. Limited NewCo availability.</td></tr>
+          <tr><td class="em">Eng. Team</td><td>Majority transitions to ABB.</td><td>Partial split feasible per Gabriel — without degrading ABB capabilities.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-red" style="margin-top:16px">
+        <div class="callout-title">⚠ Personnel Risk</div>
+        <p>Gabriel’s 12–18 month timeline is an <strong>assumption, not an ABB commitment</strong>. If extended to 24–36 months with broad non-compete, it materially delays NewCo development.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 17: PLAN B DIVIDER ==================== -->
+<div class="slide slide-divider" id="s17">
+  <div class="divider-num">08</div>
+  <div class="divider-tag">Section Eight</div>
+  <div class="divider-title">Plan B<br><span style="font-size:24px;font-weight:400;opacity:0.7">Alternative Acquirers at Higher Valuation</span></div>
+</div>
+
+<!-- ==================== SLIDE 18: PLAN B DETAIL ==================== -->
+<div class="slide slide-content" id="s18">
+  <div class="slide-header">
+    <div class="tag">Plan B</div>
+    <h2>Alternative Acquirers: Unified Company Sale</h2>
+    <div class="subtitle">Target: &gt;€75M (must exceed Plan A sum-of-parts: ABB €50–60M + NewCo €5–15M)</div>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Acquirer</th><th>Funding</th><th>Strategic Fit</th><th>Acquisition Logic</th><th>Feasibility</th></tr></thead>
+    <tbody>
+      <tr><td class="em">Emerald AI</td><td>~$42.5M</td><td>Datacenter demand-side flex</td><td>Acquires supply-side grid intelligence for full-stack datacenter grid solution. Highly strategic.</td><td style="color:var(--green);font-weight:600">HIGH</td></tr>
+      <tr><td class="em">Neara</td><td>$180M</td><td>Physics-based grid DT</td><td>Consolidation play. Adds sensorless DLR to 3D platform. Strongest financial capacity ($1.1B valuation).</td><td style="color:var(--green);font-weight:600">HIGH</td></tr>
+      <tr><td class="em">Siemens</td><td>Public Co.</td><td>Industrial grid digitalization</td><td>Bolt-on entry to sensorless DT market. Already invested in Emerald AI. Creates ABB bidding tension.</td><td style="color:var(--orange);font-weight:600">MEDIUM</td></tr>
+      <tr><td class="em">LineVision</td><td>$14.5M+</td><td>DLR competitor (sensor-based)</td><td>Hybrid sensor/sensorless portfolio. Broadest DLR offering in market. Question: capital capacity.</td><td style="color:var(--orange);font-weight:600">MEDIUM</td></tr>
+      <tr><td class="em">Schneider</td><td>Public Co.</td><td>Datacenter solutions ($14B)</td><td>Owns AutoGrid. Grid-to-chip ambitions. Datacenter adjacency. Large-scale M&amp;A machine.</td><td style="color:var(--orange);font-weight:600">MEDIUM</td></tr>
+    </tbody>
+  </table>
+  <div class="pc-grid" style="margin-top:24px">
+    <div class="pc-box pc-pro">
+      <h4>Plan B Pros</h4>
+      <ul style="list-style:none;padding:0">
+        <li>Potentially higher aggregate valuation</li>
+        <li>No IP separation complexity</li>
+        <li>No personnel split required</li>
+        <li>Creates competitive tension (BATNA)</li>
+        <li>Full datacenter upside captured</li>
+      </ul>
+    </div>
+    <div class="pc-box pc-con">
+      <h4>Plan B Risks</h4>
+      <ul style="list-style:none;padding:0">
+        <li>Finding buyer at &gt;€75M is uncertain</li>
+        <li>Competitive process takes 6–12 months</li>
+        <li>May antagonize ABB (existing investor)</li>
+        <li>Founders lose NewCo equity upside</li>
+        <li>ABB may have blocking rights (check SHA)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 19: DECISION FRAMEWORK ==================== -->
+<div class="slide slide-content" id="s19">
+  <div class="slide-header">
+    <div class="tag">Decision Framework</div>
+    <h2>Plan A vs. Plan B: Comparative Assessment</h2>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Dimension</th><th>Plan A (ABB + NewCo)</th><th>Plan B (Alternative Acquirer)</th></tr></thead>
+    <tbody>
+      <tr><td class="em">Total Value</td><td>€55–75M (ABB €50–60M + NewCo €5–15M)</td><td>Target: &gt;€75M unified</td></tr>
+      <tr><td class="em">Certainty</td><td style="color:var(--green);font-weight:600">HIGH — ABB engaged, minority shareholder</td><td style="color:var(--orange);font-weight:600">MEDIUM-LOW — requires new buyer</td></tr>
+      <tr><td class="em">Timeline</td><td>3–6 months to Step 1</td><td>6–12 months competitive process</td></tr>
+      <tr><td class="em">IP Complexity</td><td style="color:var(--red);font-weight:600">HIGH — algorithm must be forked</td><td style="color:var(--green);font-weight:600">LOW — unified, no separation</td></tr>
+      <tr><td class="em">Founder Upside</td><td style="color:var(--green);font-weight:600">YES — keep NewCo equity</td><td style="color:var(--red);font-weight:600">NO — full exit</td></tr>
+      <tr><td class="em">Personnel Disruption</td><td style="color:var(--red);font-weight:600">HIGH — team split, Gabriel locked</td><td style="color:var(--green);font-weight:600">LOW — team stays together</td></tr>
+      <tr><td class="em">ABB Relationship</td><td style="color:var(--green)">Strengthened</td><td style="color:var(--red)">Risk of damage</td></tr>
+      <tr><td class="em">Key Risk</td><td>Step 2 pricing squeeze; IP disputes</td><td>Failure to find buyer; ABB blocking rights</td></tr>
+    </tbody>
+  </table>
+  <div class="callout callout-blue" style="margin-top:24px">
+    <div class="callout-title">Recommendation</div>
+    <p><strong>Pursue both paths in parallel.</strong> Plan B creates the credible alternative that improves Plan A terms. Even if Plan A is the ultimate choice, the existence of an alternative buyer conversation can drive better pricing, more favorable Step 2 terms, and weaker non-compete provisions. The cost of exploring Plan B is modest; the optionality it creates is substantial.</p>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+<!-- ==================== SLIDE 20: IMMEDIATE NEXT STEPS ==================== -->
+<div class="slide slide-content active" id="s20">
+  <div class="slide-header">
+    <div class="tag">What Happens Now</div>
+    <h2>Immediate Next Steps</h2>
+    <div class="subtitle">Following today’s discussion — 28 March 2026</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:0;margin-bottom:32px">
+
+    <!-- Step 1 -->
+    <div style="display:flex;flex-direction:column;align-items:center;padding:0 20px 0 0">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:&#39;Playfair Display&#39;,serif;font-weight:700;font-size:18px">1</div>
+      <div style="width:2px;flex:1;background:var(--border)"></div>
+    </div>
+    <div style="padding-bottom:28px">
+      <div style="font-weight:700;font-size:17px;color:var(--navy);margin-bottom:4px">Incorporate NewCo</div>
+      <div style="font-size:14px;color:var(--text-mid);line-height:1.6">Set up the separate legal entity for the non-core products immediately. This is a prerequisite for both Plan A and Plan B and preserves optionality regardless of which path is ultimately chosen. ABB will not value these products — the entity must exist independently before any transaction advances.</div>
+      <div style="margin-top:8px;display:inline-block;background:var(--red-bg);color:var(--red);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.5px">THIS WEEK</div>
+    </div>
+
+    <!-- Step 2 -->
+    <div style="display:flex;flex-direction:column;align-items:center;padding:0 20px 0 0">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:&#39;Playfair Display&#39;,serif;font-weight:700;font-size:18px">2</div>
+      <div style="width:2px;flex:1;background:var(--border)"></div>
+    </div>
+    <div style="padding-bottom:28px">
+      <div style="font-weight:700;font-size:17px;color:var(--navy);margin-bottom:4px">Engage IP Counsel</div>
+      <div style="font-size:14px;color:var(--text-mid);line-height:1.6">Appoint specialized intellectual property lawyers to map the algorithmic architecture and define defensible IP boundaries between the core platform (ABB scope) and the spin-off products (NewCo scope). This is the foundational work that enables any transaction to proceed.</div>
+      <div style="margin-top:8px;display:inline-block;background:var(--orange-bg);color:var(--orange);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.5px">NEXT 2 WEEKS</div>
+    </div>
+
+    <!-- Step 3 -->
+    <div style="display:flex;flex-direction:column;align-items:center;padding:0 20px 0 0">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:&#39;Playfair Display&#39;,serif;font-weight:700;font-size:18px">3</div>
+      <div style="width:2px;flex:1;background:var(--border)"></div>
+    </div>
+    <div style="padding-bottom:28px">
+      <div style="font-weight:700;font-size:17px;color:var(--navy);margin-bottom:4px">Review Existing Shareholder Agreement</div>
+      <div style="font-size:14px;color:var(--text-mid);line-height:1.6">Conduct a thorough legal review of ABB’s current minority shareholder rights — consent provisions, right of first refusal, tag-along, anti-dilution — to understand the full range of actions available to the founders under both Plan A and Plan B.</div>
+      <div style="margin-top:8px;display:inline-block;background:var(--orange-bg);color:var(--orange);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.5px">NEXT 2 WEEKS</div>
+    </div>
+
+    <!-- Step 4 -->
+    <div style="display:flex;flex-direction:column;align-items:center;padding:0 20px 0 0">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:&#39;Playfair Display&#39;,serif;font-weight:700;font-size:18px">4</div>
+      <div style="width:2px;flex:1;background:var(--border)"></div>
+    </div>
+    <div style="padding-bottom:28px">
+      <div style="font-weight:700;font-size:17px;color:var(--navy);margin-bottom:4px">Prepare a Confidential Information Memorandum</div>
+      <div style="font-size:14px;color:var(--text-mid);line-height:1.6">Draft a CIM positioning Enline as a unified business for Plan B conversations. Emphasize the datacenter opportunity, ABB validation, product portfolio breadth, and proven client results. This document is the basis for any alternative acquirer outreach.</div>
+      <div style="margin-top:8px;display:inline-block;background:#EFF6FF;color:var(--accent);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.5px">WEEKS 3–4</div>
+    </div>
+
+    <!-- Step 5 -->
+    <div style="display:flex;flex-direction:column;align-items:center;padding:0 20px 0 0">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:&#39;Playfair Display&#39;,serif;font-weight:700;font-size:18px">5</div>
+      <div style="width:2px;flex:1;background:var(--border)"></div>
+    </div>
+    <div style="padding-bottom:28px">
+      <div style="font-weight:700;font-size:17px;color:var(--navy);margin-bottom:4px">Begin Confidential Outreach for Plan B</div>
+      <div style="font-size:14px;color:var(--text-mid);line-height:1.6">Initiate discreet conversations with Emerald AI, Neara, and Siemens to gauge acquisition interest and indicative valuation ranges. The goal is to establish a credible BATNA that strengthens negotiating position under both paths.</div>
+      <div style="margin-top:8px;display:inline-block;background:#EFF6FF;color:var(--accent);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.5px">WEEKS 3–6</div>
+    </div>
+
+    <!-- Step 6 -->
+    <div style="display:flex;flex-direction:column;align-items:center;padding:0 20px 0 0">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-family:&#39;Playfair Display&#39;,serif;font-weight:700;font-size:18px">6</div>
+    </div>
+    <div style="padding-bottom:0">
+      <div style="font-weight:700;font-size:17px;color:var(--navy);margin-bottom:4px">Reconvene — IC Decision Point</div>
+      <div style="font-size:14px;color:var(--text-mid);line-height:1.6">Regroup with full information from all workstreams: IP mapping complete, SHA reviewed, Plan B interest gauged, OptiMax interest assessed. At this point, the IC can make an informed decision on whether to proceed with Plan A, Plan B, or a hybrid approach.</div>
+      <div style="margin-top:8px;display:inline-block;background:var(--orange-bg);color:var(--gold);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.5px">WEEK 8–10</div>
+    </div>
+
+  </div>
+
+  <div class="callout callout-blue">
+    <div class="callout-title">Guiding Principle</div>
+    <p>Run both paths in parallel. The cost of exploring Plan B is modest; the optionality it creates is substantial. Every action taken this month — NewCo incorporation, IP mapping, SHA review — serves both paths equally.</p>
+  </div>
+  <div class="slide-footer">Strictly Confidential<span>Enline Strategic Review • March 2026</span></div>
+</div>
+
+</div><!-- end slide-container -->
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+const total = slides.length;
+
+function updateUI() {
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  document.getElementById('slideCounter').textContent = `${current + 1} / ${total}`;
+  document.getElementById('progressBar').style.width = `${((current + 1) / total) * 100}%`;
+  window.scrollTo({ top: 0 });
+}
+
+function nextSlide() { if (current < total - 1) { current++; updateUI(); } }
+function prevSlide() { if (current > 0) { current--; updateUI(); } }
+function goSlide(n) { current = n - 1; updateUI(); }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  if (e.key === 'Home') { e.preventDefault(); goSlide(1); }
+  if (e.key === 'End') { e.preventDefault(); goSlide(total); }
+});
+
+// Touch swipe
+let touchStartX = 0;
+document.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+});
+
+updateUI();
+</script>
+
+
+</body></html>
